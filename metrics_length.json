@@ -1,0 +1,5 @@
+{
+  "tfidf_accuracy_on_long_reviews": 0.8985,
+  "tfidf_accuracy_on_short_reviews": 0.9063,
+  "long_reviews": 10027
+}
