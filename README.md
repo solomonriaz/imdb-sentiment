@@ -4,6 +4,11 @@ Movie-review sentiment on IMDB: a strong TF-IDF baseline against a
 fine-tuned DistilBERT. The transformer wins overall, loses on long
 reviews, and the cause turns out to be truncation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="DistilBERT loses accuracy on long reviews because it only reads the start. TF-IDF, reads everything 0.8; DistilBERT, first 256 tokens 5.2">
+</picture>
+
 ## Setup
 
 - **Data:** Large Movie Review Dataset (Maas et al., 2011). Official
