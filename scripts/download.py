@@ -9,11 +9,12 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 
 
 def main() -> None:
-    if (DATA / "aclImdb").exists():
+    archive = DATA / "aclImdb_v1.tar.gz"
+    # The archive is deleted last, so if it is still here the unpacking never finished.
+    if (DATA / "aclImdb").exists() and not archive.exists():
         print("already have data/aclImdb")
         return
     DATA.mkdir(exist_ok=True)
-    archive = DATA / "aclImdb_v1.tar.gz"
     print(f"downloading {URL}")
     urllib.request.urlretrieve(URL, archive)
     with tarfile.open(archive) as tar:
